@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>Servlet Web Application</display-name>
+
+
+    <!--LISTENER-->
+    <listener>
+        <listener-class>RequestListenerDemo</listener-class>
+    </listener>
+    <listener>
+        <listener-class>RequestAttributeListenerDemo</listener-class>
+    </listener>
+<listener>
+    <listener-class>ContextListenerDemo1</listener-class>
+</listener>
+    <listener>
+        <listener-class>ContextListenerDemo2</listener-class>
+    </listener>
+    <listener>
+        <listener-class>HttpSessionListenerDemo</listener-class>
+    </listener>
+
+    <!--SERVLET-->
+    <servlet>
+        <servlet-name>HelloServlet</servlet-name>
+        <servlet-class>FirstServlet</servlet-class>
+        <load-on-startup>10</load-on-startup>
+    </servlet>
+<servlet>
+    <servlet-name>servletrequestlistenerdemo</servlet-name>
+    <servlet-class>ServletRequestListenerDemo</servlet-class>
+</servlet>
+    <servlet>
+        <servlet-name>servletrequestattributelistenerdemo</servlet-name>
+        <servlet-class>ServletRequestAttributeListenerDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>servletcontextlistenerdemo</servlet-name>
+        <servlet-class>ServletContextListenerDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>httpsessionservletdemo</servlet-name>
+        <servlet-class>HttpSessionServletDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>basicsecurityservletdemo</servlet-name>
+        <servlet-class>BasicSecurityServletDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>formsecurityservletdemo</servlet-name>
+        <servlet-class>FormSecurityServletDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>programaticsec</servlet-name>
+        <servlet-class>ProgramaticSec</servlet-class>
+        <security-role-ref>
+            <role-name>batman</role-name>
+            <role-link>AlokAdministrator</role-link>
+        </security-role-ref>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Init</servlet-name>
+        <servlet-class>InitParamExample</servlet-class>
+        <init-param>
+            <param-name>Username</param-name>
+            <param-value>Alok_16</param-value>
+        </init-param>
+        <init-param>
+            <param-name>Password</param-name>
+            <param-value>Marry</param-value>
+        </init-param>
+        <init-param>
+            <param-name>PhoneNumber</param-name>
+            <param-value>8893233923</param-value>
+        </init-param>
+        <init-param>
+            <param-name>MailId</param-name>
+            <param-value>Alok5468@gmail.com</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Jdbc</servlet-name>
+        <servlet-class>JdbcServletConnection</servlet-class>
+        <init-param>
+            <param-name>jdbcurl</param-name>
+            <param-value>jdbc:mysql://127.0.0.1:3306/EMPLOYEE_DETAILS</param-value>
+        </init-param>
+        <init-param>
+            <param-name>user</param-name>
+            <param-value>root</param-value>
+        </init-param>
+        <init-param>
+            <param-name>password</param-name>
+            <param-value>HARENDRA@5</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet>
+        <servlet-name>url1ex</servlet-name>
+        <servlet-class>UrlExample1</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>url2ex</servlet-name>
+        <servlet-class>UrlExample2</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>url3ex</servlet-name>
+        <servlet-class>UrlExample3</servlet-class>
+    </servlet>
+
+
+
+    <servlet>
+        <servlet-name>Hyd</servlet-name>
+        <servlet-class>HydJobs</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Bang</servlet-name>
+        <servlet-class>BangJobs</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>Pune</servlet-name>
+        <servlet-class>PuneJobs</servlet-class>
+    </servlet>
+
+    <servlet>
+        <servlet-name>error</servlet-name>
+        <servlet-class>ErrorCodeProgrammatically</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>contextinit</servlet-name>
+        <servlet-class>ServletParamInitExample</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>filter</servlet-name>
+        <servlet-class>DemoFilterServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>filterservlet</servlet-name>
+        <servlet-class>FilterServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>filtererrorservlet</servlet-name>
+        <servlet-class>FilterErrorServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>filterdisservlet</servlet-name>
+        <servlet-class>FilterReqDisServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>filterchaindemo</servlet-name>
+        <servlet-class>FilterChainDemo</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>wrapperservlet</servlet-name>
+        <servlet-class>WrapperServlet</servlet-class>
+    </servlet>
+
+
+    <!--SERVLET MAPPING-->
+
+
+    <servlet-mapping>
+        <servlet-name>HelloServlet</servlet-name>
+        <url-pattern>/first</url-pattern>
+        <url-pattern>/MYSELF</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>servletrequestlistenerdemo</servlet-name>
+        <url-pattern>/reqlistener</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>servletrequestattributelistenerdemo</servlet-name>
+        <url-pattern>/reqattlistener</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>servletcontextlistenerdemo</servlet-name>
+        <url-pattern>/contextlistener</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>httpsessionservletdemo</servlet-name>
+        <url-pattern>/httpsesListener</url-pattern>
+    </servlet-mapping>
+
+   <servlet-mapping>
+    <servlet-name>basicsecurityservletdemo</servlet-name>
+    <url-pattern>/basic</url-pattern>
+   </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>formsecurityservletdemo</servlet-name>
+        <url-pattern>/formsec</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>programaticsec</servlet-name>
+        <url-pattern>/ProSec</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>filterservlet</servlet-name>
+        <url-pattern>/filterservlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>filtererrorservlet</servlet-name>
+        <url-pattern>/filtererrorservlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>filterdisservlet</servlet-name>
+        <url-pattern>/filterdisservlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>filter</servlet-name>
+        <url-pattern>/filter</url-pattern>
+    </servlet-mapping>
+    <context-param>
+        <param-name>Number</param-name>
+        <param-value>9935057654</param-value>
+    </context-param>
+    <context-param>
+        <param-name>UserId</param-name>
+        <param-value>KaalBhairav55@gmail.com</param-value>
+    </context-param>
+    <servlet-mapping>
+        <servlet-name>Init</servlet-name>
+        <url-pattern>/init</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Jdbc</servlet-name>
+        <url-pattern>/jdbc</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>url1ex</servlet-name>
+        <url-pattern>/url</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>url2ex</servlet-name>
+        <url-pattern>/url2/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>url3ex</servlet-name>
+        <url-pattern>*.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Hyd</servlet-name>
+        <url-pattern>/t1</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Bang</servlet-name>
+        <url-pattern>/t2</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Pune</servlet-name>
+        <url-pattern>/t3</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>error</servlet-name>
+        <url-pattern>/errpro</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>contextinit</servlet-name>
+        <url-pattern>/contextinit</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>filterchaindemo</servlet-name>
+        <url-pattern>/filterchain</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>wrapperservlet</servlet-name>
+        <url-pattern>/wrapper</url-pattern>
+    </servlet-mapping>
+
+    <!--  FILTER -->
+    <filter>
+        <filter-name>filterr</filter-name>
+        <filter-class>Filterr</filter-class>
+    </filter>
+    <filter>
+        <filter-name>demofilter</filter-name>
+        <filter-class>DemoFilter</filter-class>
+    </filter>
+    <filter>
+        <filter-name>filterchaindemo1</filter-name>
+        <filter-class>FilterChainDemo1</filter-class>
+    </filter>
+    <filter>
+        <filter-name>filterchainlogdemo</filter-name>
+        <filter-class>FilterChainLogDemo</filter-class>
+    </filter>
+    <filter>
+        <filter-name>badfilterforwrapper</filter-name>
+        <filter-class>BadFilterForWrapper</filter-class>
+    </filter>
+
+    <!--FILTER MAPPING-->
+
+
+    <filter-mapping>
+        <filter-name>filterr</filter-name>
+       <servlet-name>filterservlet</servlet-name>
+       <dispatcher>REQUEST</dispatcher>
+        <dispatcher>FORWARD</dispatcher>
+        <dispatcher>INCLUDE</dispatcher>
+        <dispatcher>ERROR</dispatcher>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>demofilter</filter-name>
+        <url-pattern>/filter</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>filterchaindemo1</filter-name>
+        <url-pattern>/filterchain</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>filterchainlogdemo</filter-name>
+        <url-pattern>/filterchain</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>badfilterforwrapper</filter-name>
+       <url-pattern>/wrapper</url-pattern>
+    </filter-mapping>
+
+
+
+    <!--SECURITY-CONSTRAINT-->
+
+<security-constraint>
+
+    <!--WEB-RESOURCE-COLLECTION-->
+
+    <web-resource-collection>
+        <web-resource-name>BasicSecurityCheck</web-resource-name>
+        <description>This Is The Basic Security Check </description>
+        <url-pattern>/basic</url-pattern>
+        <http-method>GET</http-method>
+        <http-method>POST</http-method>
+    </web-resource-collection>
+
+
+    <!--AUTH-CONSTRAINT-->
+
+    <auth-constraint>
+    <role-name>ALOKROLLING</role-name>
+    </auth-constraint>
+
+    <!--USER-DATA-CONSTRAINT-->
+    <!--
+    <user-data-constraint>
+        <transport-guarantee></transport-guarantee>
+    </user-data-constraint>
+  -->
+</security-constraint>
+
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>formsecurity</web-resource-name>
+            <url-pattern>/formsec</url-pattern>
+            <http-method>GET</http-method>
+            <http-method>POST</http-method>
+        </web-resource-collection>
+
+        <auth-constraint>
+            <role-name>admin</role-name>
+        </auth-constraint>
+
+    </security-constraint>
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>programsecutiy</web-resource-name>
+            <url-pattern>/ProSec</url-pattern>
+            <http-method>GET</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>AlokAdministrator</role-name>
+            <role-name>AlokBusiness</role-name>
+        </auth-constraint>
+    </security-constraint>
+    <!--LOGIN-CONFIG-->
+
+    <login-config>
+        <auth-method>BASIC</auth-method>
+    </login-config>
+
+    <login-config>
+        <auth-method>FORM</auth-method>
+        <form-login-config>
+            <form-login-page>/FormSec.html</form-login-page>
+            <form-error-page>/FormSecError.html</form-error-page>
+        </form-login-config>
+    </login-config>
+    <login-config>
+        <auth-method>BASIC</auth-method>
+    </login-config>
+
+    <!--SECURITY-ROLE-->
+    <security-role>
+        <role-name>ALOKROLLING</role-name>
+    </security-role>
+    <security-role>
+        <role-name>admin</role-name>
+    </security-role>
+    <security-role>
+        <role-name>AlokAdministrator</role-name>
+    </security-role>
+    <security-role>
+        <role-name>AlokBusiness</role-name>
+    </security-role>
+
+<!--ERROR-->
+
+
+
+    <error-page>
+        <exception-type>java.lang.ArithmeticException</exception-type>
+        <location>/filtererrorservlet</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.ArithmeticException</exception-type>
+        <location>/Error.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/Error404.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>401</error-code>
+        <location>/Error401.jsp</location>
+    </error-page>
+
+
+<!--WELCOMEFILE-->
+    
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+</web-app>

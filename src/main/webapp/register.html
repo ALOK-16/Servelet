@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SPILIN Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Body and basic styling */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #008b8b, #20b2aa);
+            color: #fff5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        /* Form container */
+        .form-container {
+            background-color: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            width: 400px;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        td {
+            padding: 12px 0;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        select[multiple] {
+            height: 120px;
+        }
+
+        input[type="submit"] {
+            background-color: #f5deb3;
+            color: #008b8b;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #e6d0a1;
+            transform: scale(1.05);
+        }
+
+        /* Validation error message */
+        .error {
+            color: #ffaaaa;
+            font-size: 0.9em;
+        }
+    </style>
+
+    <script>
+        // Simple JS validation
+        function validateForm() {
+            let name = document.forms["regForm"]["uname"].value;
+            let contact = document.forms["regForm"]["ucontact"].value;
+            let courses = document.forms["regForm"]["course"];
+            let selected = false;
+
+            for (let i = 0; i < courses.options.length; i++) {
+                if (courses.options[i].selected) {
+                    selected = true;
+                    break;
+                }
+            }
+
+            if (name.trim() === "") {
+                alert("Please enter your name.");
+                return false;
+            }
+
+            if (contact.trim() === "" || isNaN(contact)) {
+                alert("Please enter a valid contact number.");
+                return false;
+            }
+
+            if (!selected) {
+                alert("Please select at least one course.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+<h1>WELCOME TO SPILIN</h1>
+
+<div class="form-container">
+    <form name="regForm" action="/SERVELET/keep" method="post" onsubmit="return validateForm()">
+        <table>
+            <tr>
+                <td>ENTER NAME:</td>
+                <td><input type="text" name="uname" placeholder="Your name"></td>
+            </tr>
+            <tr>
+                <td>ENTER CONTACT NUMBER:</td>
+                <td><input type="text" name="ucontact" placeholder="10-digit number"></td>
+            </tr>
+            <tr>
+                <td>SELECT COURSES:</td>
+                <td>
+                    <select name="course" multiple size="5">
+                        <option value="CoreJava">Core Java</option>
+                        <option value="AdvJava">Advanced Java</option>
+                        <option value="Hibernate">Hibernate</option>
+                        <option value="Spring">Spring</option>
+                        <option value="WebServices">Web Services</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align:center;">
+                    <input type="submit" value="Register">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+</body>
+</html>
